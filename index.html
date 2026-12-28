@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b16">
+<meta name="description" content="MONU SYNC - Play music together across multiple phones.">
+<title>MONU SYNC</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<header class="header">
+  <div class="brand"><div class="brand-icon">♫</div><div><h2>MONU <span>SYNC</span></h2><small>PLAY TOGETHER</small></div></div>
+  <button class="icon-btn" id="settingsBtn" aria-label="Settings">⚙</button>
+</header>
+
+<main id="homeScreen" class="screen active">
+  <section class="hero">
+    <div class="live-badge"><span class="pulse"></span> MULTI DEVICE MUSIC</div>
+    <h1>Music sounds<br> play <span>together.</span></h1>
+    <p>Connect multiple phones and enjoy the same music at the same time.</p>
+    <div class="hero-art"><div class="sound-circle circle1"></div><div class="sound-circle circle2"></div><div class="music-symbol">♫</div><div class="floating-phone phone1">📱</div><div class="floating-phone phone2">📱</div><div class="floating-phone phone3">📱</div></div>
+  </section>
+  <section class="action-cards">
+    <button class="action-card create-card" id="createBtn"><div class="card-icon">＋</div><h3>Create Room</h3><p>Start a music session</p><span class="card-arrow">→</span></button>
+    <button class="action-card join-card" id="joinBtn"><div class="card-icon">⇄</div><h3>Join Room</h3><p>Connect with your friends</p><span class="card-arrow">→</span></button>
+  </section>
+  <section class="info-card"><div class="info-icon">⌁</div><div><h4>Same Network Required</h4><p>Connect all phones to the same Wi-Fi or Host Hotspot.</p></div></section>
+  <footer>MONU SYNC · VERSION 1.0 · UI PREVIEW</footer>
+</main>
+
+<main id="hostScreen" class="screen">
+  <div class="page-heading"><button class="back-btn" data-back>←</button><div><h2>Host Dashboard</h2><small>Control your music session</small></div></div>
+  <div class="room-card"><div><span class="room-label">DEMO ROOM CODE</span><h1 id="roomCode">------</h1><p>Real room sharing comes in Phase 2–3</p></div><button id="copyCode" class="copy-btn">COPY</button></div>
+  <section class="section-heading"><h3>Music Library</h3><span>HOST</span></section>
+  <label class="upload-box" for="musicInput"><div class="upload-icon">＋</div><h3>Choose Music</h3><p>Select an audio file from this phone</p><input type="file" id="musicInput" accept="audio/*"></label>
+  <section class="player-card"><div class="album-art">♫</div><h3 id="songName">No Song Selected</h3><p id="songStatus">Choose a song to begin</p><audio id="audioPlayer" preload="metadata"></audio>
+    <div class="progress-area"><span id="currentTime">0:00</span><input type="range" id="progress" min="0" max="100" value="0"><span id="duration">0:00</span></div>
+    <div class="player-controls"><button id="prevBtn" aria-label="Restart">|◀</button><button id="playBtn" class="play-main" aria-label="Play">▶</button><button id="nextBtn" aria-label="Next">▶|</button></div>
+  </section>
+  <section class="devices-card"><div class="section-heading"><h3>Connected Devices</h3><span id="deviceCount">1 DEVICE</span></div>
+    <div class="device-item"><div class="device-icon">📱</div><div><h4 id="hostDeviceName">This Phone</h4><small>Host Device</small></div><span class="online">HOST</span></div>
+    <div id="demoDevices"></div>
+  </section>
+  <button class="danger-btn" id="endRoom">End Session</button>
+</main>
+
+<main id="joinScreen" class="screen">
+  <div class="page-heading"><button class="back-btn" data-back>←</button><div><h2>Join Room</h2><small>Connect to a music session</small></div></div>
+  <div class="join-illustration">📡</div>
+  <div class="join-form"><h2>Enter Room Code</h2><p>Ask the host for the room code.</p>
+    <label class="field-label" for="deviceName">Your device name</label><input type="text" id="deviceName" maxlength="24" placeholder="e.g. Rahul's Phone">
+    <label class="field-label" for="joinCode">Room code</label><input type="text" id="joinCode" placeholder="ENTER ROOM CODE" maxlength="10" autocomplete="off">
+    <button class="primary-btn" id="connectBtn">Continue →</button>
+    <div class="connection-note"><span class="pulse"></span> Same Wi-Fi / Host Hotspot required</div>
+  </div>
+</main>
+
+<main id="settingsScreen" class="screen">
+  <div class="page-heading"><button class="back-btn" data-back>←</button><div><h2>Settings</h2><small>App preferences</small></div></div>
+  <div class="settings-list">
+    <div class="setting-item"><span>🎧</span><div><h4>Audio</h4><p>Local audio preview in Phase 1</p></div></div>
+    <div class="setting-item"><span>📶</span><div><h4>Connection modes</h4><p>Wi-Fi Router and Host Hotspot planned</p></div></div>
+    <div class="setting-item"><span>🔄</span><div><h4>Synchronization</h4><p>Preload before playback planned</p></div></div>
+    <div class="setting-item"><span>ℹ️</span><div><h4>About</h4><p>Developed by <a href="https://monusingh980.github.io/X-MONU-10/"> Monu</a></p></div></div>
+  </div>
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-item selected" data-screen="homeScreen"><span>⌂</span>Home</button>
+  <button class="nav-item" data-screen="hostScreen"><span>♫</span>Player</button>
+  <button class="nav-item" data-screen="settingsScreen"><span>⚙</span>Settings</button>
+</nav>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
